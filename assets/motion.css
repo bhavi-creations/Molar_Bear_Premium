@@ -1,0 +1,153 @@
+/* =========================================================
+   Molar Bear Dental Studio – motion layer
+   Animations shared by every page. Loaded after premium.css.
+   Behaviour lives in assets/motion.js. Everything here is
+   switched off for visitors who ask for reduced motion.
+   ========================================================= */
+
+:root{
+  --pm-intro:0s;               /* extra delay while the intro curtain plays */
+  --pm-spring:cubic-bezier(.16,1,.3,1);
+}
+html:not(.pm-seen){--pm-intro:.95s}
+
+/* Smooth cross-fade between pages (Chrome / Edge / Safari 18+, ignored elsewhere) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.28s ease both pmFadeOut}
+::view-transition-new(root){animation:.42s var(--pm-spring) both pmFadeIn}
+
+@keyframes pmFadeOut{to{opacity:0}}
+@keyframes pmFadeIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes pmUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pmUpSm{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pmZoom{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes pmWord{from{transform:translateY(105%) rotate(4deg)}to{transform:none}}
+@keyframes pmLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pmSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes pmDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-8%) scale(1.08)}66%{transform:translate(-5%,6%) scale(.95)}}
+@keyframes pmRise{0%{opacity:0;transform:translateY(0) scale(.4)}15%{opacity:1}85%{opacity:.8}100%{opacity:0;transform:translateY(-220px) scale(1)}}
+@keyframes pmShine{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes pmShimmer{to{background-position:-200% 0}}
+@keyframes pmMarquee{to{transform:translateX(-50%)}}
+@keyframes pmPulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+
+/* ---------- Intro curtain (first page of a visit only) ---------- */
+.pm-intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,#16404f 0%,#0a1f28 70%);pointer-events:none;animation:pmCurtain 1.25s var(--pm-spring) forwards}
+.pm-intro__inner{display:flex;flex-direction:column;align-items:center;gap:22px;animation:pmIntroInner 1.25s ease forwards}
+.pm-intro img{width:170px;height:auto;animation:pmUpSm .6s var(--pm-spring) both}
+.pm-intro__bar{display:block;width:150px;height:2px;border-radius:2px;background:var(--pm-gold-grad);transform-origin:left;animation:pmLine .7s .15s var(--pm-spring) both}
+html.pm-seen .pm-intro{display:none}
+@keyframes pmCurtain{0%,62%{transform:none;visibility:visible}100%{transform:translateY(-100%);visibility:hidden}}
+@keyframes pmIntroInner{0%,55%{opacity:1}75%,100%{opacity:0}}
+
+/* ---------- Scroll progress ---------- */
+.pm-progress{position:fixed;left:0;top:0;right:0;z-index:140;height:3px;background:var(--pm-gold-grad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px rgba(201,169,110,.6);pointer-events:none}
+
+/* ---------- Hero entrance ---------- */
+main>section:first-child{isolation:isolate}
+.pm-js main>section:first-child>.container-fluid:first-child>div:first-child>*{animation:pmUp 1s var(--pm-spring) both}
+.pm-js main>section:first-child>.container-fluid:first-child>div:first-child>:nth-child(1){animation-delay:calc(var(--pm-intro) + .05s)}
+.pm-js main>section:first-child>.container-fluid:first-child>div:first-child>:nth-child(2){animation-delay:calc(var(--pm-intro) + .45s)}
+.pm-js main>section:first-child>.container-fluid:first-child>div:first-child>:nth-child(3){animation-delay:calc(var(--pm-intro) + .6s)}
+.pm-js main>section:first-child>.container-fluid:first-child>div:first-child>:nth-child(n+4){animation-delay:calc(var(--pm-intro) + .75s)}
+.pm-js main>section:first-child>.container-fluid:first-child>div:nth-child(2){animation:pmZoom 1.4s calc(var(--pm-intro) + .25s) var(--pm-spring) both}
+.pm-js main>section:first-child>.container-fluid:nth-child(2){animation:pmUp 1s calc(var(--pm-intro) + .85s) var(--pm-spring) both}
+/* The h1 itself does not fade once its words are split: each word slides up instead */
+.pm-js main>section:first-child h1.pm-split{animation:none!important}
+.pm-js main>section:first-child h1::before{transform-origin:left;animation:pmLine 1s calc(var(--pm-intro) + .1s) var(--pm-spring) both}
+.pm-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.pm-w>span{display:inline-block;animation:pmWord 1.05s var(--pm-spring) both;animation-delay:calc(var(--pm-intro) + .12s + var(--d,0s))}
+
+/* Soft drifting glow behind dark heroes */
+main>section:first-child[style^="background: #102D39"]::before,
+main>section:first-child[style^="background: #102D39"]::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+main>section:first-child[style^="background: #102D39"]::before{width:44vw;height:44vw;max-width:620px;max-height:620px;right:-8%;top:-12%;background:radial-gradient(circle,rgba(201,169,110,.22),transparent 65%);animation:pmDrift 18s ease-in-out infinite}
+main>section:first-child[style^="background: #102D39"]::after{width:50vw;height:50vw;max-width:700px;max-height:700px;left:-14%;bottom:-20%;background:radial-gradient(circle,rgba(40,120,150,.35),transparent 65%);animation:pmDrift 24s ease-in-out infinite reverse}
+
+/* Gold sparkles (spans added by motion.js) */
+.pm-sparks{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pm-sparks i{position:absolute;bottom:-10px;width:var(--s,4px);height:var(--s,4px);border-radius:50%;background:#e9d6ab;box-shadow:0 0 10px 2px rgba(233,214,171,.55);opacity:0;animation:pmRise var(--t,9s) var(--d,0s) linear infinite}
+
+/* Orbit rings around floating product renders */
+.container-fluid>div:has(>img.mb-float){position:relative}
+.container-fluid>div:has(>img.mb-float)>img{position:relative;z-index:1}
+.container-fluid>div:has(>img.mb-float)::before,
+.container-fluid>div:has(>img.mb-float)::after{content:"";position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.container-fluid>div:has(>img.mb-float)::before{width:min(78%,560px);border:1px solid rgba(201,169,110,.28);background:radial-gradient(circle at 50% 0,#e9d6ab 0 3px,transparent 4px);animation:pmSpin 26s linear infinite}
+.container-fluid>div:has(>img.mb-float)::after{width:min(96%,690px);border:1px dashed rgba(163,188,199,.18);animation:pmSpin 60s linear infinite reverse}
+.pm-parallax{transition:translate .9s var(--pm-spring)}
+
+/* ---------- Scroll reveals ---------- */
+.pm-reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--pm-ease),transform 1.1s var(--pm-spring)}
+.pm-reveal.pm-in{opacity:1;transform:none}
+.pm-reveal.mb-tile{transform:translateY(50px) scale(.97)}
+.pm-reveal.mb-tile.pm-in{transform:none}
+/* Gold rule above headings draws in */
+h2.pm-reveal::before,.pm-reveal h2::before{transform:scaleX(0);transform-origin:left;transition:transform 1.1s .25s var(--pm-spring)}
+h2.pm-in::before,.pm-in h2::before{transform:scaleX(1)}
+/* Photos settle from a slight zoom */
+.pm-reveal:not(.pm-in) .mb-tile img,.pm-reveal.mb-tile:not(.pm-in) img{transform:scale(1.14)}
+.mb-tile img{transition:transform 1.4s var(--pm-spring)!important}
+
+/* ---------- Cards: 3D tilt + light glare ---------- */
+.mb-tile{position:relative;transform-style:preserve-3d;will-change:transform}
+.mb-tile::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 45%);transition:opacity .4s}
+.mb-tile:hover::after{opacity:1}
+.mb-tile.is-tilting{transition:transform .15s linear,box-shadow .45s var(--pm-ease)!important}
+
+/* ---------- Buttons: light sweep + magnetic pull ---------- */
+.pm-btn,.mb-btn.btn{position:relative;overflow:hidden;isolation:isolate}
+.pm-btn--gold::after,.mb-btn.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;z-index:-1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg);pointer-events:none}
+.pm-btn--gold:hover::after,.mb-btn.btn-primary:hover::after{animation:pmShine .9s var(--pm-ease)}
+.pm-header__cta::after{animation:pmShine 1.1s 3s var(--pm-ease) 1}
+.pm-magnet{transition:translate .4s var(--pm-spring),transform .25s var(--pm-ease),box-shadow .25s,background .25s,border-color .25s,color .25s!important}
+
+/* Shimmering gold figures */
+.pm-shimmer{background:linear-gradient(100deg,#fff 0%,#fff 38%,#f3e4c3 46%,#c9a96e 50%,#f3e4c3 54%,#fff 62%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:pmShimmer 5s linear infinite}
+
+/* ---------- Treatment marquee (home page) ---------- */
+.pm-marquee{position:relative;overflow:hidden;padding:26px 0;background:var(--pm-ink-deep);border-top:1px solid rgba(201,169,110,.25);border-bottom:1px solid rgba(201,169,110,.25);color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pm-marquee__track{display:flex;width:max-content;animation:pmMarquee 42s linear infinite}
+.pm-marquee:hover .pm-marquee__track{animation-play-state:paused}
+.pm-marquee__group{display:flex}
+.pm-marquee__track a{display:inline-flex;align-items:center;gap:30px;padding-right:30px;font-family:var(--pm-serif);font-size:clamp(22px,2.4vw,32px);line-height:1;white-space:nowrap;color:rgba(255,255,255,.88);transition:color .25s}
+.pm-marquee__track a:hover{color:var(--pm-gold-2)}
+.pm-marquee__track a::after{content:"✦";font-size:.6em;color:var(--pm-gold)}
+
+/* ---------- Menus ---------- */
+.pm-mega.is-open .pm-mega__col,.pm-mega.is-open .pm-mega__feature{animation:pmUpSm .5s var(--pm-spring) both}
+.pm-mega.is-open .pm-mega__col:nth-child(2){animation-delay:.05s}
+.pm-mega.is-open .pm-mega__col:nth-child(3){animation-delay:.1s}
+.pm-mega.is-open .pm-mega__col:nth-child(4){animation-delay:.15s}
+.pm-mega.is-open .pm-mega__feature{animation-delay:.2s}
+.pm-drawer.is-open .pm-drawer__group,.pm-drawer.is-open .pm-drawer__foot{animation:pmUpSm .5s .1s var(--pm-spring) both}
+.pm-drawer.is-open .pm-drawer__group:nth-child(2){animation-delay:.16s}
+.pm-drawer.is-open .pm-drawer__group:nth-child(3){animation-delay:.22s}
+.pm-drawer.is-open .pm-drawer__group:nth-child(4){animation-delay:.28s}
+.pm-drawer.is-open .pm-drawer__group:nth-child(5){animation-delay:.34s}
+.pm-drawer.is-open .pm-drawer__foot{animation-delay:.4s}
+.pm-burger span{transition:left .3s var(--pm-spring)}
+.pm-burger:hover span:last-child{left:14px}
+
+/* ---------- Floating WhatsApp (desktop, after the hero) ---------- */
+.pm-wa{position:fixed;right:26px;bottom:26px;z-index:55;display:none;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .4s,transform .5s var(--pm-spring)}
+.pm-wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:-1;animation:pmPulse 2.2s ease-out infinite}
+.pm-wa:hover{transform:scale(1.08)!important;color:#fff}
+.pm-wa__tip{position:absolute;right:calc(100% + 12px);padding:8px 14px;border-radius:999px;background:#fff;color:var(--pm-ink);font-family:var(--pm-sans);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.2);opacity:0;transform:translateX(8px);transition:opacity .25s,transform .35s var(--pm-spring);pointer-events:none}
+.pm-wa:hover .pm-wa__tip{opacity:1;transform:none}
+html.pm-past-hero .pm-wa{opacity:1;transform:none;pointer-events:auto}
+@media (min-width:768px){.pm-wa{display:inline-flex}}
+
+/* ---------- Touch screens: keep it calm ---------- */
+@media (hover:none){
+  .mb-tile::after{display:none}
+}
+
+/* ---------- Reduced motion: show everything, animate nothing ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pm-intro,.pm-sparks,.pm-progress{display:none!important}
+  .pm-reveal,.pm-reveal.mb-tile{opacity:1!important;transform:none!important}
+  .pm-marquee__group[aria-hidden]{display:none}
+  .pm-shimmer{color:#fff!important;background:none}
+  .pm-wa{opacity:1;transform:none;pointer-events:auto}
+}
