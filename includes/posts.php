@@ -1,158 +1,306 @@
 <?php
-include './db.connection/db_connection.php';
+/*
+ * Blog articles. Each article opens at blogpost.php?p=<slug>.
+ * Blocks: ['p', text] ['h2', text] ['h3', title, text] ['ul', [items]] ['ol', [[title, text], ...]]
+ *         ['table', [headings], [[cells], ...]]
+ * 'related' => service pages shown under "Continue exploring": [label, href, image].
+ */
+$POSTS = [
 
-// Service filter
-$service = isset($_GET['service']) ? $_GET['service'] : '';
+'dental-tourism-pune' => [
+    'title' => 'Dental tourism in Pune: how NRIs can plan TMJ, FMR and smile makeover treatments in one trip',
+    'date' => 'Dec 5, 2025', 'img' => 'images/full.webp', 'thumb' => 'images/full.webp',
+    'lead' => 'For NRIs, combining a trip to India with dental care can be practical and cost-effective. TMJ treatment, full mouth rehabilitation and a smile makeover can all be planned together at Molar Bear Dental Studio, Karve Nagar.',
+    'blocks' => [
+        ['h2', 'Why Pune is a dental tourism hub'],
+        ['ul', ['Advanced dental technology and internationally trained specialists', 'Significant cost savings compared with dental care abroad', 'Smooth scheduling of several treatments during a short visit', 'Convenient travel connections and comfortable places to stay']],
+        ['h2', 'Combining TMJ, FMR and a smile makeover in one trip'],
+        ['p', 'Many NRIs live with jaw pain, missing teeth or smile concerns but have little time for repeated visits. With careful planning, one trip can cover:'],
+        ['ol', [['TMJ treatment', 'Relief from chronic jaw pain, headaches and bite problems.'], ['Full mouth rehabilitation', 'Restoring function and appearance with crowns, bridges or implants.'], ['Smile makeover', 'Veneers, whitening and alignment correction.']]],
+        ['h2', 'A suggested treatment timeline'],
+        ['ul', ['Week 1: comprehensive evaluation, start of TMJ therapy and treatment planning', 'Week 2: major restorative work for FMR, such as crowns, implants or bridges', 'Week 3: cosmetic procedures such as veneers, whitening and alignment adjustments', 'Week 4: follow-up, bite adjustments and final polishing']],
+        ['h2', 'Travel and stay tips'],
+        ['p', 'Stay near Karve Nagar to cut travel time. Plan sightseeing between appointments, and keep a few buffer days for healing before a long flight.'],
+    ],
+    'faq' => [
+        ['Why choose Pune for dental tourism?', 'Pune combines skilled dental care with affordable costs, which suits complex treatments.'],
+        ['How long should I plan for multiple treatments?', 'Usually 2 to 4 weeks, depending on how complex your case is.'],
+        ['Can all my treatments be done in one trip?', 'Yes. With coordinated planning, back-to-back appointments can be arranged.'],
+    ],
+    'related' => [['TMJ and jaw pain', 'tmj.php', 'images/tmj-s.webp'], ['Full mouth rehabilitation', 'fullmouth.php', 'images/full-s.webp'], ['Teeth whitening', 'whitening.php', 'images/white-s.webp']],
+    'cta' => 'Plan your dental trip to Pune',
+],
 
-// Query
-$sql = "SELECT id, slug, title, main_content, main_image, created_at FROM blogs";
-if (!empty($service)) {
-  $sql .= " WHERE service = ?";
-}
-$sql .= " ORDER BY created_at DESC";
+'root-canal-aftercare' => [
+    'title' => 'How to care for your tooth after a root canal',
+    'date' => 'Nov 20, 2025', 'img' => 'images/canal.webp', 'thumb' => 'images/canal-s.webp',
+    'lead' => 'The infection and pain are behind you. Good aftercare is what helps the tooth heal and last, and we guide every patient through a post-treatment care plan.',
+    'blocks' => [
+        ['h2', 'The first 24 to 48 hours'],
+        ['ul', ['Avoid chewing on the treated side until the numbness wears off.', 'Eat soft foods such as soups, yogurt and mashed potatoes.', 'Take prescribed painkillers or anti-inflammatories as directed.']],
+        ['h2', 'Ongoing care'],
+        ['ol', [['Keep up good oral hygiene', 'Brush gently twice a day and floss daily.'], ['Get your permanent restoration', 'A crown or filling seals and protects the tooth.'], ['Watch for unusual symptoms', 'Contact your dentist promptly if you notice swelling, severe pain or fever.']]],
+        ['h2', 'Why a crown matters'],
+        ['p', 'Once the pulp is removed, the tooth becomes more brittle. A crown restores its strength, function and appearance, and lowers the risk of fracture.'],
+    ],
+    'faq' => [
+        ['What can I eat?', 'Soft, non-sticky foods for the first couple of days.'],
+        ['How long does recovery take?', 'Most patients feel fine within one to two days, but full protection comes once the crown is placed.'],
+        ['Do I still need a crown?', 'Usually yes, to protect the treated tooth and support long-term success.'],
+    ],
+    'related' => [['Root canal treatment', 'rootcanal.php', 'images/canal-s.webp'], ['Crowns and bridges', 'crowns.php', 'images/crown-s.webp'], ['Dental fillings', 'fillings.php', 'images/fill-s.webp']],
+    'cta' => 'Book your root canal aftercare visit',
+],
 
-$stmt = $conn->prepare($sql);
+'root-canal-myths' => [
+    'title' => 'Root canal treatments in Karve Nagar: pain myths vs. reality',
+    'date' => 'Nov 10, 2025', 'img' => 'images/canal.webp', 'thumb' => 'images/fill-s.webp',
+    'lead' => 'The words “root canal” still make many people nervous, mostly because of outdated fears. With modern techniques, root canal treatment is comfortable, quick and stress-free.',
+    'blocks' => [
+        ['h2', 'Myth 1: root canals are painful'],
+        ['p', 'With local anesthesia and advanced equipment, a root canal is no more painful than a filling. It relieves the pain caused by infection rather than causing it.'],
+        ['h2', 'Myth 2: extraction is better than a root canal'],
+        ['p', 'Saving your natural tooth is always best when possible. A root canal preserves the tooth and avoids the later need for implants or bridges.'],
+        ['h2', 'Myth 3: recovery takes weeks'],
+        ['p', 'Most patients return to normal activities the same day or the next. Mild soreness for a short time is common and is managed with over-the-counter medication.'],
+        ['h2', 'When you might need a root canal'],
+        ['ul', ['Persistent toothache or sensitivity', 'Swelling or tenderness in the gums', 'Darkening of the tooth', 'A pimple-like bump on the gums']],
+        ['h2', 'Our pain-free approach'],
+        ['p', 'We use digital X-rays, rotary endodontics and gentle anesthesia delivery to make the procedure smooth and efficient. Your comfort is our priority from start to finish.'],
+    ],
+    'faq' => [
+        ['Is a root canal painful?', 'No. With modern anesthesia you should feel no pain during the procedure.'],
+        ['How long does a root canal take?', 'Usually 1 to 2 visits, depending on the tooth.'],
+        ['Can I avoid a root canal?', 'Once the pulp is infected it cannot heal by itself, so timely treatment prevents further damage.'],
+    ],
+    'related' => [['Root canal treatment', 'rootcanal.php', 'images/canal-s.webp'], ['Crowns and bridges', 'crowns.php', 'images/crown-s.webp'], ['Laser dentistry', 'laser.php', 'images/laser-s.webp']],
+    'cta' => 'Book your painless root canal consultation',
+],
 
-if (!empty($service)) {
-  $stmt->bind_param("s", $service);
-}
+'invisalign-vs-braces' => [
+    'title' => 'Invisalign vs. traditional braces: which works best for your lifestyle?',
+    'date' => 'Nov 5, 2025', 'img' => 'images/align.webp', 'thumb' => 'images/align-s.webp',
+    'lead' => 'Both options straighten teeth. Which one suits you depends on your lifestyle, so here is how they compare.',
+    'blocks' => [
+        ['h2', 'Understanding your options'],
+        ['p', 'Both work by gently moving teeth into alignment. They differ in appearance, comfort and maintenance.'],
+        ['h2', 'Side-by-side comparison'],
+        ['table', ['Feature', 'Invisalign', 'Traditional braces'], [
+            ['Appearance', 'Nearly invisible clear trays', 'Metal or ceramic brackets and wires'],
+            ['Comfort', 'Smooth plastic, fewer mouth sores', 'May cause initial irritation'],
+            ['Removability', 'Removable for eating and brushing', 'Fixed until treatment ends'],
+            ['Cleaning', 'Easy to clean teeth and aligners', 'Needs careful cleaning around brackets'],
+            ['Treatment time', '6 to 18 months for mild to moderate cases', '12 to 24 months, effective for all cases'],
+            ['Best for', 'Discreet treatment, flexible lifestyle', 'Complex cases, strong tooth movement'],
+        ]],
+        ['h2', 'When Invisalign may be better'],
+        ['ul', ['You want a discreet, clear option', 'You can wear aligners 20 to 22 hours a day', 'You have mild to moderate alignment issues']],
+        ['h2', 'When traditional braces may be better'],
+        ['ul', ['You have significant bite or alignment problems', 'You prefer a fixed appliance with nothing to remember', 'You want a potentially faster fix for a complex case']],
+        ['h2', 'Our approach'],
+        ['p', 'We offer both Invisalign and braces in Pune, tailored to each patient. Digital scans and planning tools help us deliver predictable results and comfort.'],
+    ],
+    'faq' => [
+        ['Which is faster, Invisalign or braces?', 'For mild to moderate cases Invisalign is often just as fast. For complex cases braces may be quicker.'],
+        ['Are Invisalign aligners painful?', 'They are generally more comfortable than braces, though some pressure is normal as teeth move.'],
+        ['Can I switch from braces to Invisalign?', 'Yes, in some cases treatment can be switched partway through.'],
+    ],
+    'related' => [['Invisible aligners', 'aligners.php', 'images/align-s.webp'], ['Dental bonding', 'bonding.php', 'images/bond-s.webp'], ['Teeth whitening', 'whitening.php', 'images/white-s.webp']],
+    'cta' => 'Book your orthodontic consultation',
+],
 
-$stmt->execute();
-$result = $stmt->get_result();
-?>
+'cosmetic-dentistry-questions' => [
+    'title' => 'Top 10 questions about cosmetic dentistry, answered by our Pune dentists',
+    'date' => 'Oct 29, 2025', 'img' => 'images/bond.webp', 'thumb' => 'images/bond-s.webp',
+    'lead' => 'Thinking about improving your smile but not sure where to start? Here are the questions our Karve Nagar patients ask most often.',
+    'blocks' => [
+        ['h3', '1. What is cosmetic dentistry?', 'It focuses on improving the appearance of your teeth and smile. Treatments include teeth whitening, veneers, bonding, Invisalign and more.'],
+        ['h3', '2. Who is a good candidate?', 'Anyone with healthy teeth and gums who wants to improve the look of their smile.'],
+        ['h3', '3. What are the most popular treatments in Pune?', 'Teeth whitening, porcelain veneers, composite bonding, Invisalign clear aligners and dental implants.'],
+        ['h3', '4. Is cosmetic dentistry expensive?', 'Costs vary by procedure. We give transparent estimates and offer flexible payment options.'],
+        ['h3', '5. How long do results last?', 'With good oral hygiene and regular visits, results can last from several years to more than a decade.'],
+        ['h3', '6. Does insurance cover cosmetic dentistry?', 'Most cosmetic procedures are not covered, though restorative parts of a treatment may be partly covered.'],
+        ['h3', '7. Is cosmetic dentistry painful?', 'Modern techniques and anesthesia make most treatments painless and comfortable.'],
+        ['h3', '8. How long does treatment take?', 'From a single session for whitening to several months for orthodontics, depending on your goals.'],
+        ['h3', '9. Can cosmetic dentistry improve oral health?', 'Yes. Many treatments also restore function, improve bite alignment and prevent further problems.'],
+        ['h3', '10. How do I choose the right dentist in Pune?', 'Look at experience, patient reviews and before-and-after results. We offer all of these, along with advanced dental technology.'],
+    ],
+    'faq' => [],
+    'related' => [['Teeth whitening', 'whitening.php', 'images/white-s.webp'], ['Dental bonding', 'bonding.php', 'images/bond-s.webp'], ['Invisible aligners', 'aligners.php', 'images/align-s.webp']],
+    'cta' => 'Start your smile makeover',
+],
 
-<?php
-require_once __DIR__ . '/includes/page-sections.php';
-$page = seo_page('S31');
-include 'header.php';
-?>
+'braces-for-adults' => [
+    'title' => 'Braces for adults: it’s never too late to straighten your smile in Pune',
+    'date' => 'Oct 25, 2025', 'img' => 'images/align.webp', 'thumb' => 'images/gum-s.webp',
+    'lead' => 'Think braces are only for teenagers? More and more adults in Pune are choosing orthodontics, for a confident smile, better oral health, or both.',
+    'blocks' => [
+        ['h2', 'Why adults choose braces'],
+        ['ul', ['To correct misaligned or crowded teeth', 'To improve bite function and speech', 'To prevent excessive tooth wear', 'To boost self-confidence']],
+        ['h2', 'Types of braces for adults'],
+        ['ol', [['Ceramic braces', 'Tooth-coloured brackets that blend in with your teeth.'], ['Lingual braces', 'Placed on the inside of the teeth, so they are hidden from view.'], ['Invisalign clear aligners', 'Removable, nearly invisible trays that move teeth gradually.']]],
+        ['h2', 'The adult braces process, step by step'],
+        ['ol', [['Initial consultation', 'We assess your teeth, gums and bite.'], ['Treatment planning', 'Digital scans help us create a precise plan.'], ['Fitting', 'Braces or aligners are placed and we explain how to care for them.'], ['Adjustments', 'Regular follow-ups every 4 to 8 weeks.'], ['Retention', 'Retainers keep your new smile in place after treatment.']]],
+        ['h2', 'Pairing orthodontics with other treatments'],
+        ['p', 'Many adults combine braces with teeth whitening or restorative dentistry for a complete smile makeover.'],
+    ],
+    'faq' => [
+        ['Can adults really get braces?', 'Yes. Orthodontics works at any age, as long as your gums and bone support are healthy.'],
+        ['Which types are best for adults?', 'Ceramic braces, lingual braces and Invisalign are all good choices.'],
+        ['How long does treatment take?', 'Usually 12 to 24 months, depending on the case.'],
+    ],
+    'related' => [['Invisible aligners', 'aligners.php', 'images/align-s.webp'], ['Teeth whitening', 'whitening.php', 'images/white-s.webp'], ['Crowns and bridges', 'crowns.php', 'images/crown-s.webp']],
+    'cta' => 'Book your adult braces consultation',
+],
 
-<style>
-  .post-box {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
+'smile-makeovers-pune' => [
+    'title' => 'Smile makeovers in Pune: cosmetic dentistry options for a confident you',
+    'date' => 'Oct 20, 2025', 'img' => 'images/white.webp', 'thumb' => 'images/white-s.webp',
+    'lead' => 'A smile makeover can change both how you look and how you feel. We create tailored plans that combine modern cosmetic dentistry with a patient-first approach.',
+    'blocks' => [
+        ['h2', 'What is a smile makeover?'],
+        ['p', 'A customized plan that uses one or more cosmetic treatments to enhance your smile. It can address discoloration, gaps, crooked teeth, worn enamel or an uneven gum line.'],
+        ['h2', 'Popular cosmetic dentistry options'],
+        ['ol', [
+            ['Teeth whitening', 'Lightens your smile by several shades with safe, professional whitening.'],
+            ['Dental veneers', 'Thin porcelain shells that cover the front of the teeth, improving colour, shape and alignment.'],
+            ['Dental bonding', 'A quick, cost-effective repair for chips, cracks or gaps using tooth-coloured resin.'],
+            ['Invisalign clear aligners', 'Discreet, removable aligners that straighten teeth without visible braces.'],
+            ['Gum contouring', 'Reshapes the gum line for a more balanced smile.'],
+            ['Dental implants', 'Strong, natural-looking replacements for missing teeth.'],
+        ]],
+        ['h2', 'The smile makeover process'],
+        ['ul', ['Initial consultation and smile analysis', 'A customized treatment plan', 'Step-by-step procedures planned around your comfort', 'Aftercare and maintenance advice']],
+        ['h2', 'Why choose Molar Bear Dental Studio?'],
+        ['p', 'We combine advanced technology, experienced dental professionals and a welcoming environment, so the whole experience feels positive.'],
+    ],
+    'faq' => [
+        ['What is a smile makeover?', 'A customized treatment plan that combines cosmetic dentistry options to enhance your smile.'],
+        ['How long does it take?', 'From one session to several months, depending on your needs.'],
+        ['Will it last?', 'Results are long-lasting with good oral care and regular checkups.'],
+    ],
+    'related' => [['Teeth whitening', 'whitening.php', 'images/white-s.webp'], ['Dental bonding', 'bonding.php', 'images/bond-s.webp'], ['Dental implants', 'implants.php', 'images/implant-s.webp']],
+    'cta' => 'Plan your smile makeover',
+],
 
-  .box-content {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
+'implants-warje-kothrud' => [
+    'title' => 'Step-by-step guide to getting dental implants in Warje and Kothrud',
+    'date' => 'Oct 16, 2025', 'img' => 'images/implant.webp', 'thumb' => 'images/implant-s.webp',
+    'lead' => 'Restoring your smile should be smooth and stress-free. Here is what to expect when you get dental implants, from the first consultation to chewing with confidence.',
+    'blocks' => [
+        ['ol', [
+            ['Initial consultation and assessment', 'A thorough examination, dental X-rays and a discussion of your goals. We check jawbone health, gum condition and overall oral health to see whether implants suit you.'],
+            ['Treatment planning', 'Digital scans are used to plan the exact implant position for aesthetics and function. This step is crucial for long-term success.'],
+            ['Implant placement', 'Under local anesthesia, a titanium implant is placed in the jawbone. It acts as the root of your new tooth.'],
+            ['Healing and osseointegration', 'Over 3 to 6 months the jawbone fuses with the implant, giving it stability and durability.'],
+            ['Abutment placement', 'Once healed, a connector called an abutment is fitted to hold the crown securely.'],
+            ['Final crown placement', 'A custom-made crown is attached, matched in colour and shape to your natural teeth.'],
+            ['Follow-up care', 'We guide you on brushing, flossing and checkups so your new smile lasts for decades.'],
+        ]],
+        ['h2', 'Why choose Molar Bear for implants?'],
+        ['ul', ['Advanced 3D imaging', 'Experienced implant dentists', 'Gentle anesthesia techniques', 'Personalized treatment plans']],
+        ['h2', 'Braces and orthodontics too'],
+        ['p', 'We also offer braces and orthodontic treatment for children, teens and adults in Warje, Kothrud and Karve Nagar, ideal if you need both alignment and tooth replacement.'],
+    ],
+    'faq' => [
+        ['How long does the implant process take?', 'Usually 3 to 6 months, depending on healing.'],
+        ['Is it painful?', 'Most patients feel only mild discomfort, thanks to local anesthesia.'],
+        ['Can I get braces and implants together?', 'Yes, with proper treatment planning.'],
+    ],
+    'related' => [['Dental implants', 'implants.php', 'images/implant-s.webp'], ['Implant consultation', 'implantconsultation.php', 'images/implant-s.webp'], ['Invisible aligners', 'aligners.php', 'images/align-s.webp']],
+    'cta' => 'Book your implant consultation',
+],
 
-  .post-desc {
-    flex-grow: 1;
-  }
+'implants-vs-dentures' => [
+    'title' => 'Dental implants vs. dentures: which is best for you',
+    'date' => 'Oct 11, 2025', 'img' => 'images/denture.webp', 'thumb' => 'images/denture-s.webp',
+    'lead' => 'Missing teeth affect how you eat, speak and smile. We offer both implants and dentures, so here is an honest look at the pros and cons of each.',
+    'blocks' => [
+        ['h2', 'What are dental implants?'],
+        ['p', 'Titanium posts placed in the jawbone that act as artificial roots for replacement teeth.'],
+        ['ul', ['Permanent and stable', 'Natural look and feel', 'Preserves jawbone health']],
+        ['h2', 'What are dentures?'],
+        ['p', 'Removable appliances that replace missing teeth. They can be partial, replacing a few teeth, or complete, replacing all of them.'],
+        ['ul', ['No surgery needed', 'Lower initial cost', 'A quick solution for missing teeth']],
+        ['h2', 'Side-by-side comparison'],
+        ['table', ['Feature', 'Dental implants', 'Dentures'], [
+            ['Longevity', '20+ years', '5 to 7 years'],
+            ['Comfort', 'Feels like natural teeth', 'May need adjustments'],
+            ['Maintenance', 'Brush and floss like natural teeth', 'Remove and clean daily'],
+            ['Cost', 'Higher upfront', 'More affordable initially'],
+            ['Jawbone', 'Prevents bone loss', 'Does not prevent bone loss'],
+        ]],
+        ['h2', 'Which option is right for you?'],
+        ['p', 'It depends on your budget, oral health and long-term goals. Implants offer unmatched stability and aesthetics, while dentures are a quick, cost-effective solution.'],
+    ],
+    'faq' => [
+        ['Are implants better than dentures?', 'Implants are more stable and natural-looking. Dentures can be the better choice if you want a non-surgical, affordable option.'],
+        ['How long do dental implants last?', '20 years or more with proper care.'],
+        ['Are dentures comfortable?', 'Modern dentures are comfortable, though they may need adjusting over time.'],
+    ],
+    'related' => [['Dental implants', 'implants.php', 'images/implant-s.webp'], ['Dentures', 'dentures.php', 'images/denture-s.webp'], ['Implant consultation', 'implantconsultation.php', 'images/implant-s.webp']],
+    'cta' => 'Find out which option suits you',
+],
 
-  .blog-date {
-    margin-top: 10px;
-    font-size: 13px;
-    background: #000;
-    color: #fff;
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 4px;
-    font-weight: 600;
-  }
-</style>
+'full-mouth-rehab-signs' => [
+    'title' => 'When do you need full mouth rehabilitation? 7 warning signs you shouldn’t ignore',
+    'date' => 'Oct 10, 2025', 'img' => 'images/full.webp', 'thumb' => 'images/crown-s.webp',
+    'lead' => 'Sometimes your teeth and gums need more than a routine cleaning. These seven signs suggest it may be time to consider full mouth rehabilitation.',
+    'blocks' => [
+        ['ol', [
+            ['Multiple missing teeth', 'Gaps affect your bite, jaw health and speech. Rehabilitation can replace missing teeth with implants, bridges or dentures.'],
+            ['Severe tooth wear', 'Teeth worn down by grinding (bruxism) or acid erosion lose strength and shape, making chewing painful and changing how they look.'],
+            ['Chronic jaw pain or TMJ issues', 'Persistent jaw discomfort can point to bite misalignment or TMJ problems, which a rehabilitation plan can address.'],
+            ['Difficulty chewing', 'If eating is uncomfortable because of damaged teeth, an uneven bite or missing teeth, rehabilitation restores function and comfort.'],
+            ['Advanced gum disease', 'Severe periodontal disease can loosen teeth and damage bone. Full mouth restoration can rebuild oral health after gum treatment.'],
+            ['Extensive dental damage', 'Several decayed, cracked or fractured teeth can be rebuilt for function and appearance.'],
+            ['Wanting a complete smile makeover', 'Even without pain, some patients want a fully renewed smile for confidence and personal satisfaction.'],
+        ]],
+        ['h2', 'Our approach'],
+        ['p', 'We use advanced imaging, precise planning and modern restorative techniques to build a rehabilitation plan around you. Patients from Karve Nagar, Kothrud and beyond come to us for comfortable care and long-term results.'],
+    ],
+    'faq' => [
+        ['What is full mouth rehabilitation?', 'A customized plan to restore all your teeth using restorative and cosmetic dentistry.'],
+        ['How do I know if I need it?', 'Multiple missing teeth, severe wear, bite problems or chronic discomfort are the key signs.'],
+        ['Is it painful?', 'Modern methods make treatment as comfortable as possible.'],
+    ],
+    'related' => [['Full mouth rehabilitation', 'fullmouth.php', 'images/full-s.webp'], ['TMJ and jaw pain', 'tmj.php', 'images/tmj-s.webp'], ['Dental implants', 'implants.php', 'images/implant-s.webp']],
+    'cta' => 'Book your rehabilitation consultation',
+],
 
-<main class="blog_section_stylings">
-  <!-- <div class="container">
-    <div class="filter_buttons redirect_section mt-4">
-      <a href="blogs.php?service="><button class="redirect_blog_srivice">All</button></a>
-      <a href="blogs.php?service=Root Canal"><button class="redirect_blog_srivice">Root Canal</button></a>
-      <a href="blogs.php?service=Dental Braces"><button class="redirect_blog_srivice">Dental Braces</button></a>
-      <a href="blogs.php?service=Clear Aligners"><button class="redirect_blog_srivice">Clear Aligners</button></a>
-      <a href="blogs.php?service=Dental Implant"><button class="redirect_blog_srivice">Dental Implant</button></a>
-      <a href="blogs.php?service=Crown Bridge"><button class="redirect_blog_srivice">Crown & Bridge</button></a>
-      <a href="blogs.php?service=Teeth Filling"><button class="redirect_blog_srivice">Teeth Filling</button></a>
-      <a href="blogs.php?service=Dentures"><button class="redirect_blog_srivice">Dentures</button></a>
-      <a href="blogs.php?service=Teeth Scaling"><button class="redirect_blog_srivice">Teeth Scaling</button></a>
-      <a href="blogs.php?service=Tooth Extraction"><button class="redirect_blog_srivice">Tooth Extraction</button></a>
-      <a href="blogs.php?service=Teeth Cleaning"><button class="redirect_blog_srivice">Teeth Cleaning</button></a>
-      <a href="blogs.php?service=Teeth Whitening"><button class="redirect_blog_srivice">Teeth Whitening</button></a>
-      <a href="blogs.php?service=Smile Makeover"><button class="redirect_blog_srivice">Smile Makeover</button></a>
-      <a href="blogs.php?service=Full Mouth Restoration"><button class="redirect_blog_srivice">Full Mouth Restoration</button></a>
-    </div>
-  </div> -->
+'dental-implants-karve-nagar' => [
+    'title' => 'Dental implants in Karve Nagar: permanent tooth replacement',
+    'date' => '', 'img' => 'images/implant.webp', 'thumb' => 'images/implant-s.webp',
+    'lead' => 'A missing or broken tooth is best replaced with a dental implant. Implants restore function, strength and a natural appearance.',
+    'blocks' => [
+        ['p', 'Dental implants are titanium posts placed in the jawbone to replace missing tooth roots. Once they have healed, a custom-made crown is attached.'],
+        ['h2', 'Why choose dental implants?'],
+        ['ul', ['A permanent solution for missing teeth', 'Restores chewing strength', 'Prevents bone loss', 'Does not damage neighbouring teeth', 'Looks and feels natural']],
+        ['p', 'Unlike bridges or removable dentures, implants bond with the bone, so they are stable and long-lasting.'],
+        ['h2', 'Who needs a dental implant?'],
+        ['ul', ['You have a broken tooth that cannot be repaired', 'You lost a tooth to decay or injury', 'You want to replace a missing tooth permanently', 'You are uncomfortable with removable dentures']],
+        ['p', 'We evaluate your bone quality and oral health before recommending treatment.'],
+        ['h2', 'The procedure, step by step'],
+        ['ol', [['Consultation and digital scan', 'We examine your mouth with digital imaging to assess bone structure and suitability.'], ['Implant placement', 'A titanium implant is placed in the jawbone under local anesthesia.'], ['Healing phase', 'Over 3 to 4 months the implant fuses with the bone (osseointegration).'], ['Crown placement', 'A custom ceramic crown is fixed, restoring function and appearance.']]],
+        ['h3', 'Is a dental implant painful?', 'Most patients feel minimal discomfort under local anesthesia. Soreness afterwards is mild and manageable with medication.'],
+        ['h3', 'Implants for a broken tooth', 'For a fractured or badly damaged tooth, an implant is a long-term fix that avoids repeated repairs.'],
+        ['h3', 'How long do implants last?', 'With good hygiene and regular checkups, implants can last 15 to 25 years or longer.'],
+        ['h2', 'What affects the cost?'],
+        ['ul', ['Bone condition', 'Need for bone grafting', 'Type of implant system', 'Crown material']],
+        ['p', 'Treatment starts from ₹24,500. You get a transparent consultation and a detailed treatment plan before anything begins.'],
+        ['h2', 'Why patients trust us'],
+        ['ul', ['Modern implant systems', 'Strict sterilization protocols', 'Digital diagnostics', 'Patient-focused treatment planning', 'Follow-up care for long-term results']],
+        ['p', 'Patients from Karve Nagar, Warje, Bavdhan and nearby areas of Pune choose us for implant treatment.'],
+    ],
+    'faq' => [
+        ['What is the price range for dental implants?', 'It depends on the implant type, any extra procedures and the type of prosthesis. Treatment starts from ₹24,500.'],
+        ['Are dental implants safe?', 'Yes. With proper planning and technique, the success rate is high.'],
+        ['How many sittings are needed?', 'Placement is usually one surgical visit, followed by healing and then crown placement.'],
+        ['Can smokers get implants?', 'Smoking can affect healing, so a detailed evaluation is needed first.'],
+        ['What if I don’t have enough bone?', 'Bone grafting can create enough support for an implant.'],
+    ],
+    'related' => [['Dental implants', 'implants.php', 'images/implant-s.webp'], ['Implant consultation', 'implantconsultation.php', 'images/implant-s.webp'], ['Crowns and bridges', 'crowns.php', 'images/crown-s.webp']],
+    'cta' => 'Book your implant consultation',
+],
 
-  <div class="container pt-4">
-    <h1><?= seo_e($page['h1']) ?></h1>
-    <?php render_page_lead($page); ?>
-  </div>
-
-  <div class="container blog-sidebar-list" style="padding-top: 20px; padding-bottom: 20px;">
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="grid row">
-
-          <?php
-          if ($result->num_rows > 0) {
-            while ($row = $result->fetch_assoc()) {
-
-              // ✅ Image path
-              $image_path = !empty($row['main_image'])
-                ? "admin/uploads/photos/" . htmlspecialchars($row['main_image'])
-                : "default_image.png";
-
-              // ✅ SEO URL (slug)
-              // F14: public key from the published record; B card H1 when one matches.
-              $card = seo_article_for_record($row['slug'], $row['id']);
-              $final_url = htmlspecialchars(seo_article_href($row['slug'], $row['id']), ENT_QUOTES);
-              $article_title = htmlspecialchars($card ? $card['h1'] : $row['title'], ENT_QUOTES);
-
-              // ✅ Date format
-              $formatted_date = date("d M Y, h:i A", strtotime($row['created_at']));
-
-              // ✅ Safe preview (Quill content → text)
-              $preview = substr(strip_tags(html_entity_decode($row['main_content'])), 0, 100);
-
-              echo "
-              <div class='grid-item col-sm-12 col-lg-4 mb-5'>
-                  <div class='post-box card_bg_div_box'>
-                      <figure>
-                          <a href='{$final_url}' aria-label='{$article_title}'>
-                              <img loading='lazy' src='{$image_path}' alt='' class='img-fluid blog_box_image'>
-                          </a>
-                      </figure>
-
-                      <div class='box-content'>
-                          <h2 class='box-title h5'>
-                              <a class='box-title' href='{$final_url}'>{$article_title}</a>
-                          </h2>
-
-                          <p class='post-desc mt-3' style='text-align: justify;'>
-                              {$preview}...
-                          </p>
-
-                          <a href='{$final_url}'>
-                              <button class='blog_main_btn'>Read More..</button>
-                          </a>
-
-                          <!-- ✅ FIXED DATE ICON -->
-                          <p class='blog-date'>🕒 {$formatted_date}</p>
-                      </div>
-                  </div>
-              </div>";
-            }
-          } else {
-            echo "<p>No blog posts found.</p>";
-          }
-          ?>
-
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <?php render_page_faq($page); ?>
-  <?php render_related($page); ?>
-</main>
-
-<?php include('./footer.php'); ?>
-
-<?php
-$stmt->close();
-$conn->close();
-?>
+];
