@@ -1,6 +1,12 @@
 <?php
-require __DIR__ . '/includes/posts.php';
-$slug = isset($_GET['p']) && isset($POSTS[$_GET['p']]) ? $_GET['p'] : 'root-canal-aftercare';
+require_once __DIR__ . '/includes/posts.php';
+$slug = (string) ($_GET['p'] ?? '');
+if (!isset($POSTS[$slug])) {
+    // Not a built-in article: show the blog published from the admin panel (or a 404 page).
+    $_GET['id'] = $slug;
+    require __DIR__ . '/fullblog.php';
+    exit;
+}
 $post = $POSTS[$slug];
 $pageTitle = $post['title'];
 include __DIR__ . '/includes/header.php';

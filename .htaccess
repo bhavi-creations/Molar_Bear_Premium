@@ -1,0 +1,27 @@
+RewriteEngine On
+
+# Clean page routes
+RewriteRule ^about/?$ about.php [END]
+RewriteRule ^our-doctors/?$ team.php [END]
+RewriteRule ^treatments/?$ treatments.php [END]
+RewriteRule ^reviews/?$ reviews.php [END]
+RewriteRule ^smile-gallery/?$ beforeafter.php [END]
+RewriteRule ^blog/?$ blog.php [END]
+RewriteRule ^contact/?$ contact.php [END]
+RewriteRule ^book-appointment/?$ appointment.php [END]
+
+# Treatment routes
+RewriteRule ^treatments/dental-implants/?$ implants.php [END]
+RewriteRule ^treatments/root-canal-treatment/?$ rootcanal.php [END]
+RewriteRule ^treatments/invisible-aligners/?$ aligners.php [END]
+RewriteRule ^treatments/tmj-jaw-pain/?$ tmj.php [END]
+RewriteRule ^treatments/pediatric-dentistry/?$ pediatric.php [END]
+RewriteRule ^treatments/laser-dentistry/?$ laser.php [END]
+RewriteRule ^treatments/full-mouth-rehabilitation/?$ fullmouth.php [END]
+RewriteRule ^treatments/teeth-whitening/?$ whitening.php [END]
+
+# Blog detail: /blog/<slug>
+RewriteRule ^blog/([^/]+)/?$ blogpost.php?p=$1 [QSA,END]
+
+# Directory root
+DirectoryIndex index.php

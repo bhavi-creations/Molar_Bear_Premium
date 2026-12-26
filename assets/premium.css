@@ -8,10 +8,10 @@
   --pm-ink:#102d39;
   --pm-ink-deep:#0a1f28;
   --pm-ink-2:#143644;
-  --pm-gold:#c9a96e;
-  --pm-gold-2:#e7d3a8;
-  --pm-gold-grad:linear-gradient(135deg,#e9d6ab 0%,#c9a96e 48%,#b08d52 100%);
-  --pm-paper:#faf8f3;
+  --pm-gold:#cdeefb;
+  --pm-gold-2:#e6f7fe;
+  --pm-gold-grad:linear-gradient(135deg,#ffffff 0%,#cdeefb 48%,#a3dcf4 100%);
+  --pm-paper:#f4fafd;
   --pm-mist:#a3bcc7;
   --pm-line:rgba(255,255,255,.1);
   --pm-serif:Gloock,'Playfair Display',Georgia,serif;
@@ -27,6 +27,189 @@
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--pm-ink-deep);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body>div:first-of-type{overflow-x:clip!important} /* lets the header stay sticky */
+
+/* Service detail pages: headings sit above their content. */
+body.page-aligners main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-bonding main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-crowns main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-dentures main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-fillings main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-fullmouth main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-gumtreatment main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-implants main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-laser main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-pediatric main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-rootcanal main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-tmj main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-whitening main>section:not(:first-child)>.container-fluid>.d-flex,
+body.page-wisdomtooth main>section:not(:first-child)>.container-fluid>.d-flex,
+main .mb-faq-section > .container-fluid > .d-flex{
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:32px!important;
+  flex-wrap:nowrap!important;
+}
+body.page-aligners main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-bonding main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-crowns main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-dentures main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-fillings main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-fullmouth main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-gumtreatment main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-implants main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-laser main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-pediatric main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-rootcanal main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-tmj main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-whitening main>section:not(:first-child)>.container-fluid>.d-flex>div,
+body.page-wisdomtooth main>section:not(:first-child)>.container-fluid>.d-flex>div,
+main .mb-faq-section > .container-fluid > .d-flex>div{
+  flex:0 0 auto!important;
+  width:100%!important;
+  max-width:none!important;
+}
+
+/* Exception: root canal benefits keep content left and image right. */
+body.page-rootcanal main>section.mb-root-benefits>.container-fluid>.d-flex{
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:48px 88px!important;
+  flex-wrap:wrap!important;
+}
+body.page-rootcanal main>section.mb-root-benefits>.container-fluid>.d-flex>div:first-child{
+  flex:1.1 1 420px!important;
+  width:auto!important;
+  max-width:none!important;
+}
+body.page-rootcanal main>section.mb-root-benefits>.container-fluid>.d-flex>div:last-child{
+  flex:1 1 380px!important;
+  width:auto!important;
+  max-width:none!important;
+}
+@media (max-width:900px){
+  body.page-rootcanal main>section.mb-root-benefits>.container-fluid>.d-flex{
+    flex-direction:column!important;
+  }
+  body.page-rootcanal main>section.mb-root-benefits>.container-fluid>.d-flex>div{
+    width:100%!important;
+  }
+}
+
+/* Specialist sections stay as content/image side-by-side. */
+body.page-aligners main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-bonding main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-crowns main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-dentures main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-fillings main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-fullmouth main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-gumtreatment main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-implants main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-laser main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-pediatric main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-rootcanal main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-tmj main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-whitening main>section.mb-specialist>.container-fluid>.d-flex,
+body.page-wisdomtooth main>section.mb-specialist>.container-fluid>.d-flex,
+main>section.mb-specialist>.container-fluid>.d-flex{
+  flex-direction:row!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:48px 96px!important;
+}
+main>section.mb-specialist>.container-fluid>.d-flex>img{
+  flex:1 1 340px!important;
+  width:auto!important;
+  max-width:560px!important;
+}
+main>section.mb-specialist>.container-fluid>.d-flex>div:last-child{
+  flex:1.1 1 400px!important;
+  width:auto!important;
+  max-width:none!important;
+}
+@media (max-width:900px){
+  main>section.mb-specialist>.container-fluid>.d-flex{
+    flex-direction:column!important;
+  }
+  main>section.mb-specialist>.container-fluid>.d-flex>img,
+  main>section.mb-specialist>.container-fluid>.d-flex>div:last-child{
+    width:100%!important;
+  }
+}
+
+/* Final specialist override: global service stacking must not win. */
+@media (min-width:901px){
+  body[class^="page-"] main>section.mb-specialist>.container-fluid>.d-flex{
+    flex-direction:row!important;
+    align-items:center!important;
+    flex-wrap:nowrap!important;
+  }
+  body[class^="page-"] main>section.mb-specialist>.container-fluid>.d-flex>img{
+    flex:0 1 340px!important;
+    width:38%!important;
+    max-width:560px!important;
+  }
+  body[class^="page-"] main>section.mb-specialist>.container-fluid>.d-flex>div:last-child{
+    flex:1 1 400px!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+}
+
+/* Keep service headings compact: one line where possible, maximum two lines otherwise. */
+body.page-aligners main h1,
+body.page-aligners main h2,
+body.page-bonding main h1,
+body.page-bonding main h2,
+body.page-crowns main h1,
+body.page-crowns main h2,
+body.page-dentures main h1,
+body.page-dentures main h2,
+body.page-fillings main h1,
+body.page-fillings main h2,
+body.page-fullmouth main h1,
+body.page-fullmouth main h2,
+body.page-gumtreatment main h1,
+body.page-gumtreatment main h2,
+body.page-implants main h1,
+body.page-implants main h2,
+body.page-laser main h1,
+body.page-laser main h2,
+body.page-pediatric main h1,
+body.page-pediatric main h2,
+body.page-rootcanal main h1,
+body.page-rootcanal main h2,
+body.page-tmj main h1,
+body.page-tmj main h2,
+body.page-whitening main h1,
+body.page-whitening main h2,
+body.page-wisdomtooth main h1,
+body.page-wisdomtooth main h2{
+  max-width:100%!important;
+  text-wrap:balance;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+
+body.page-aligners main>section:not(:first-child) h2,
+body.page-bonding main>section:not(:first-child) h2,
+body.page-crowns main>section:not(:first-child) h2,
+body.page-dentures main>section:not(:first-child) h2,
+body.page-fillings main>section:not(:first-child) h2,
+body.page-fullmouth main>section:not(:first-child) h2,
+body.page-gumtreatment main>section:not(:first-child) h2,
+body.page-implants main>section:not(:first-child) h2,
+body.page-laser main>section:not(:first-child) h2,
+body.page-pediatric main>section:not(:first-child) h2,
+body.page-rootcanal main>section:not(:first-child) h2,
+body.page-tmj main>section:not(:first-child) h2,
+body.page-whitening main>section:not(:first-child) h2,
+body.page-wisdomtooth main>section:not(:first-child) h2{
+  font-size:clamp(34px,4.2vw,64px)!important;
+  line-height:1.08!important;
+}
+
 a{text-decoration:none;color:inherit}
 [hidden]{display:none!important}
 img{max-width:100%}
@@ -45,16 +228,16 @@ html.pm-lock{overflow:hidden}
 
 /* ---------- Buttons ---------- */
 .pm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:999px;font-family:var(--pm-sans);font-size:15.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;border:1px solid transparent;transition:transform .25s var(--pm-ease),box-shadow .25s,background .25s,border-color .25s,color .25s;box-sizing:border-box}
-.pm-btn--gold{background:var(--pm-gold-grad);color:#14262d;box-shadow:0 6px 20px rgba(201,169,110,.28),inset 0 1px 0 rgba(255,255,255,.45)}
-.pm-btn--gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,169,110,.4),inset 0 1px 0 rgba(255,255,255,.45);color:#14262d}
+.pm-btn--gold{background:var(--pm-gold-grad);color:#14262d;box-shadow:0 6px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.pm-btn--gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45);color:#14262d}
 .pm-btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
 .pm-btn--ghost:hover{border-color:var(--pm-gold);color:var(--pm-gold-2);transform:translateY(-2px)}
 
 /* Existing page buttons, upgraded */
 .mb-btn.btn{border-radius:999px!important;font-weight:600!important;letter-spacing:.01em;transition:transform .25s var(--pm-ease),box-shadow .25s,border-color .25s,color .25s;white-space:normal;text-align:center;justify-content:center}
 .mb-btn.btn:hover{transform:translateY(-2px);opacity:1}
-.mb-btn.btn-primary{background:var(--pm-gold-grad)!important;border-color:transparent!important;color:#14262d!important;box-shadow:0 8px 24px rgba(201,169,110,.28),inset 0 1px 0 rgba(255,255,255,.45)}
-.mb-btn.btn-primary:hover{box-shadow:0 14px 34px rgba(201,169,110,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+.mb-btn.btn-primary{background:var(--pm-gold-grad)!important;border-color:transparent!important;color:#14262d!important;box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.mb-btn.btn-primary:hover{box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.45)}
 .mb-btn.btn-outline-secondary:hover{border-color:var(--pm-gold)!important;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 
 /* =========================================================
@@ -91,7 +274,7 @@ a.pm-topbar__item:hover{color:#fff}
 .pm-burger span:first-child{top:19px}.pm-burger span:last-child{top:27px;left:20px}
 
 /* Mega menu */
-.pm-mega{position:absolute;left:0;right:0;top:100%;background:linear-gradient(180deg,#123442 0%,#0e2a35 100%);border-top:1px solid var(--pm-line);border-bottom:1px solid rgba(201,169,110,.25);box-shadow:0 40px 80px rgba(0,0,0,.45);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .3s var(--pm-ease)}
+.pm-mega{position:absolute;left:0;right:0;top:100%;background:linear-gradient(180deg,#123442 0%,#0e2a35 100%);border-top:1px solid var(--pm-line);border-bottom:1px solid rgba(205,238,251,.25);box-shadow:0 40px 80px rgba(0,0,0,.45);opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .3s var(--pm-ease)}
 .pm-mega.is-open{opacity:1;transform:none}
 .pm-mega__inner{display:grid;grid-template-columns:1fr 300px;gap:48px;padding-top:44px;padding-bottom:48px;max-height:calc(100vh - 140px);overflow:auto}
 .pm-mega__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
@@ -101,7 +284,7 @@ a.pm-topbar__item:hover{color:#fff}
 .pm-mega__col a svg{opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .3s var(--pm-ease);color:var(--pm-gold);flex-shrink:0}
 .pm-mega__col a:hover,.pm-mega__col a[aria-current="page"]{color:var(--pm-gold-2);padding-left:4px}
 .pm-mega__col a:hover svg{opacity:1;transform:none}
-.pm-mega__feature{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:28px;border-radius:20px;background:radial-gradient(120% 100% at 100% 0%,rgba(201,169,110,.18),transparent 60%),rgba(255,255,255,.04);border:1px solid rgba(201,169,110,.3)}
+.pm-mega__feature{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:28px;border-radius:20px;background:radial-gradient(120% 100% at 100% 0%,rgba(205,238,251,.18),transparent 60%),rgba(255,255,255,.04);border:1px solid rgba(205,238,251,.3)}
 .pm-mega__title{margin:0;font-family:var(--pm-serif);font-size:28px;line-height:1.15;color:#fff}
 .pm-mega__text{margin:0;font-size:15px;line-height:1.6;color:var(--pm-mist)}
 .pm-mega__feature .pm-btn{margin-top:6px}
@@ -148,7 +331,7 @@ a.pm-topbar__item:hover{color:#fff}
 main>section>.container-fluid{max-width:var(--pm-wrap)}
 
 /* Dark sections: soft teal + gold glow */
-main>section[style^="background: #102D39"]{background-image:radial-gradient(60% 70% at 88% 8%,rgba(201,169,110,.10),transparent 60%),radial-gradient(70% 80% at 0% 100%,rgba(27,90,116,.35),transparent 60%)!important}
+main>section[style^="background: #102D39"]{background-image:radial-gradient(60% 70% at 88% 8%,rgba(205,238,251,.10),transparent 60%),radial-gradient(70% 80% at 0% 100%,rgba(27,90,116,.35),transparent 60%)!important}
 main>section[style*="#FAF9F5"]{background-color:var(--pm-paper)!important}
 
 /* Hero */
@@ -170,12 +353,12 @@ main [style*="color: #8CCBEA"]{color:var(--pm-gold-2)!important}
 /* Stats */
 main dl{gap:16px!important}
 main dl>div{padding:22px 24px;border:1px solid rgba(163,188,199,.18);border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.01));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s,transform .3s var(--pm-ease)}
-main dl>div:hover{border-color:rgba(201,169,110,.5);transform:translateY(-3px)}
+main dl>div:hover{border-color:rgba(205,238,251,.5);transform:translateY(-3px)}
 main section[style^="background: #102D39"] dl dd{background:var(--pm-gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 
 /* Tiles & cards */
 .mb-tile{border-radius:22px!important;box-shadow:0 10px 30px rgba(16,45,57,.08);transition:transform .45s var(--pm-ease),box-shadow .45s var(--pm-ease)}
-.mb-tile:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(16,45,57,.22),0 0 0 1px rgba(201,169,110,.45)}
+.mb-tile:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(16,45,57,.22),0 0 0 1px rgba(205,238,251,.45)}
 .mb-tile>span:first-child{border-radius:22px!important}
 .mb-bento{gap:20px!important}
 main a.mb-tile[style*="background: #173C49"]{background:radial-gradient(90% 70% at 50% 30%,#1d4d5f 0%,#143a48 55%,#0f2c37 100%)!important}
@@ -185,7 +368,7 @@ main [style*="border-radius: 6px"]{border-radius:22px!important}
 
 /* Divider lists */
 main li[style*="border-top"],main a[style*="border-top: 1px solid #C9D5DA"]{transition:color .25s,padding .3s var(--pm-ease)}
-main a[style*="border-top: 1px solid #C9D5DA"]:hover{color:#8a6a33;padding-left:8px!important}
+main a[style*="border-top: 1px solid #C9D5DA"]:hover{color:#1f7fa8;padding-left:8px!important}
 
 /* Quotes */
 main blockquote{position:relative}
@@ -193,11 +376,11 @@ main figure blockquote::before{content:"\201C";display:block;height:.55em;font-s
 
 /* FAQ */
 main details summary{cursor:pointer;transition:color .2s}
-main details summary:hover{color:#8a6a33}
+main details summary:hover{color:#1f7fa8}
 
 /* Forms */
 .form-control,.form-select{border:1px solid #cdd8da!important;border-radius:14px!important;padding:14px 18px!important;background:#fff!important;font-size:17px!important;transition:border-color .2s,box-shadow .2s}
-.form-control:focus,.form-select:focus{border-color:var(--pm-gold)!important;box-shadow:0 0 0 4px rgba(201,169,110,.18)!important}
+.form-control:focus,.form-select:focus{border-color:var(--pm-gold)!important;box-shadow:0 0 0 4px rgba(205,238,251,.18)!important}
 
 /* Reveal on scroll (classes added by assets/site.js) */
 .pm-reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--pm-ease),transform .9s var(--pm-ease)}
@@ -206,7 +389,7 @@ main details summary:hover{color:#8a6a33}
 /* =========================================================
    FOOTER
    ========================================================= */
-.pm-footer{position:relative;font-family:var(--pm-sans);color:#fff;font-size:15.5px;line-height:1.7;background:radial-gradient(60% 50% at 85% 0%,rgba(201,169,110,.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(27,90,116,.3),transparent 60%),var(--pm-ink-deep);border-top:1px solid rgba(201,169,110,.25)}
+.pm-footer{position:relative;font-family:var(--pm-sans);color:#fff;font-size:15.5px;line-height:1.7;background:radial-gradient(60% 50% at 85% 0%,rgba(205,238,251,.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(27,90,116,.3),transparent 60%),var(--pm-ink-deep);border-top:1px solid rgba(205,238,251,.25)}
 .pm-footer__cta{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px;padding:clamp(64px,8vw,110px) 0 clamp(48px,6vw,72px);border-bottom:1px solid var(--pm-line)}
 .pm-footer__headline{margin:16px 0 0;max-width:14em;font-family:var(--pm-serif);font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
 .pm-footer__cta-actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -241,7 +424,7 @@ main details summary:hover{color:#8a6a33}
   .pm-footer__grid{grid-template-columns:1fr;gap:40px}
   .pm-footer__cta-actions,.pm-footer__cta-actions .pm-btn{width:100%}
   .pm-footer{padding-bottom:84px}
-  .pm-mobile-actions{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;padding:8px;border-radius:999px;background:rgba(12,35,45,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(201,169,110,.3);box-shadow:0 14px 40px rgba(0,0,0,.35);margin-bottom:env(safe-area-inset-bottom)}
+  .pm-mobile-actions{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;gap:8px;padding:8px;border-radius:999px;background:rgba(12,35,45,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(205,238,251,.3);box-shadow:0 14px 40px rgba(0,0,0,.35);margin-bottom:env(safe-area-inset-bottom)}
   .pm-mobile-actions a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;font-family:var(--pm-sans);font-weight:600;font-size:15px;color:#fff;border:1px solid rgba(255,255,255,.2)}
   .pm-mobile-actions a:last-child{background:var(--pm-gold-grad);color:#14262d;border-color:transparent}
 }

@@ -128,7 +128,7 @@ include __DIR__ . '/includes/header.php';
 </div>
 </div>
 </section>
-<section class="position-relative" style="background: #173C49; color: #FFFFFF">
+<section class="mb-specialist position-relative" style="background: #173C49; color: #FFFFFF">
 <div class="container-fluid" style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 64px)">
 <div class="d-flex flex-wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 96px">
 <img alt="Dr. Deep, MDS" class="img-fluid" src="images/deep.webp" style="flex: 1 1 340px; min-width: 0; max-width: 560px; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 0; border-radius: 6px"/>

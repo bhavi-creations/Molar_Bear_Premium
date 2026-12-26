@@ -41,7 +41,7 @@ html.pm-seen .pm-intro{display:none}
 @keyframes pmIntroInner{0%,55%{opacity:1}75%,100%{opacity:0}}
 
 /* ---------- Scroll progress ---------- */
-.pm-progress{position:fixed;left:0;top:0;right:0;z-index:140;height:3px;background:var(--pm-gold-grad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px rgba(201,169,110,.6);pointer-events:none}
+.pm-progress{position:fixed;left:0;top:0;right:0;z-index:140;height:3px;background:var(--pm-gold-grad);transform-origin:left;transform:scaleX(0);box-shadow:0 0 12px rgba(205,238,251,.6);pointer-events:none}
 
 /* ---------- Hero entrance ---------- */
 main>section:first-child{isolation:isolate}
@@ -61,19 +61,19 @@ main>section:first-child{isolation:isolate}
 /* Soft drifting glow behind dark heroes */
 main>section:first-child[style^="background: #102D39"]::before,
 main>section:first-child[style^="background: #102D39"]::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
-main>section:first-child[style^="background: #102D39"]::before{width:44vw;height:44vw;max-width:620px;max-height:620px;right:-8%;top:-12%;background:radial-gradient(circle,rgba(201,169,110,.22),transparent 65%);animation:pmDrift 18s ease-in-out infinite}
+main>section:first-child[style^="background: #102D39"]::before{width:44vw;height:44vw;max-width:620px;max-height:620px;right:-8%;top:-12%;background:radial-gradient(circle,rgba(205,238,251,.22),transparent 65%);animation:pmDrift 18s ease-in-out infinite}
 main>section:first-child[style^="background: #102D39"]::after{width:50vw;height:50vw;max-width:700px;max-height:700px;left:-14%;bottom:-20%;background:radial-gradient(circle,rgba(40,120,150,.35),transparent 65%);animation:pmDrift 24s ease-in-out infinite reverse}
 
 /* Gold sparkles (spans added by motion.js) */
 .pm-sparks{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.pm-sparks i{position:absolute;bottom:-10px;width:var(--s,4px);height:var(--s,4px);border-radius:50%;background:#e9d6ab;box-shadow:0 0 10px 2px rgba(233,214,171,.55);opacity:0;animation:pmRise var(--t,9s) var(--d,0s) linear infinite}
+.pm-sparks i{position:absolute;bottom:-10px;width:var(--s,4px);height:var(--s,4px);border-radius:50%;background:#ffffff;box-shadow:0 0 10px 2px rgba(0,0,0,.55);opacity:0;animation:pmRise var(--t,9s) var(--d,0s) linear infinite}
 
 /* Orbit rings around floating product renders */
 .container-fluid>div:has(>img.mb-float){position:relative}
 .container-fluid>div:has(>img.mb-float)>img{position:relative;z-index:1}
 .container-fluid>div:has(>img.mb-float)::before,
 .container-fluid>div:has(>img.mb-float)::after{content:"";position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
-.container-fluid>div:has(>img.mb-float)::before{width:min(78%,560px);border:1px solid rgba(201,169,110,.28);background:radial-gradient(circle at 50% 0,#e9d6ab 0 3px,transparent 4px);animation:pmSpin 26s linear infinite}
+.container-fluid>div:has(>img.mb-float)::before{width:min(78%,560px);border:1px solid rgba(205,238,251,.28);background:radial-gradient(circle at 50% 0,#ffffff 0 3px,transparent 4px);animation:pmSpin 26s linear infinite}
 .container-fluid>div:has(>img.mb-float)::after{width:min(96%,690px);border:1px dashed rgba(163,188,199,.18);animation:pmSpin 60s linear infinite reverse}
 .pm-parallax{transition:translate .9s var(--pm-spring)}
 
@@ -103,10 +103,10 @@ h2.pm-in::before,.pm-in h2::before{transform:scaleX(1)}
 .pm-magnet{transition:translate .4s var(--pm-spring),transform .25s var(--pm-ease),box-shadow .25s,background .25s,border-color .25s,color .25s!important}
 
 /* Shimmering gold figures */
-.pm-shimmer{background:linear-gradient(100deg,#fff 0%,#fff 38%,#f3e4c3 46%,#c9a96e 50%,#f3e4c3 54%,#fff 62%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:pmShimmer 5s linear infinite}
+.pm-shimmer{background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffffff 46%,#cdeefb 50%,#ffffff 54%,#fff 62%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:pmShimmer 5s linear infinite}
 
 /* ---------- Treatment marquee (home page) ---------- */
-.pm-marquee{position:relative;overflow:hidden;padding:26px 0;background:var(--pm-ink-deep);border-top:1px solid rgba(201,169,110,.25);border-bottom:1px solid rgba(201,169,110,.25);color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pm-marquee{position:relative;overflow:hidden;padding:26px 0;background:var(--pm-ink-deep);border-top:1px solid rgba(205,238,251,.25);border-bottom:1px solid rgba(205,238,251,.25);color:#fff;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .pm-marquee__track{display:flex;width:max-content;animation:pmMarquee 42s linear infinite}
 .pm-marquee:hover .pm-marquee__track{animation-play-state:paused}
 .pm-marquee__group{display:flex}
