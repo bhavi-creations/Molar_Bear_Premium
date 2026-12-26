@@ -9,9 +9,9 @@ if (in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'])) {
     $dbname = "appledental";
 } 
 else {
-    $username = "appledentalspecialities";
-    $password = "aR6HPpKhxuyNlGcaZucfhPqCV";
-    $dbname = "appledentalspecialities";
+    $username = "bhavicreations";
+    $password = "d8Az75YlgmyBnVM";
+    $dbname = "molar_bear_premium";
     
 }
  

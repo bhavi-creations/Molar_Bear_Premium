@@ -6,9 +6,9 @@ if (in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'])) {
     $pass = "";
     $db = "appledental";
 } else {
-    $user = "appledentalspecialities";
-    $pass = "aR6HPpKhxuyNlGcaZucfhPqCV";
-    $db = "appledentalspecialities";
+    $user = "bhavicreations";
+    $pass = "d8Az75YlgmyBnVM";
+    $db = "molar_bear_premium";
 }
 
 
