@@ -3,8 +3,8 @@
  * Molar Bear Dental Studio – blog data
  * ------------------------------------------------
  * The blog page lists the blogs published from the admin panel (database table `blogs`).
- * The built-in articles in includes/posts.php are listed only when there are no admin
- * blogs or the database is unavailable. Their own pages (blog/<slug>) always work.
+ * The built-in articles in includes/posts.php are not listed; only their direct links
+ * (blog/<slug>) still open.
  */
 require_once __DIR__ . '/posts.php';
 
@@ -92,21 +92,6 @@ function mb_blog_list(string $service = ''): array
             error_log('Blog list: ' . $ex->getMessage());
         }
     }
-    // Built-in articles are listed only while there are no admin blogs (or no database).
-    if ($service === '' && !$list) {
-        foreach ($POSTS as $slug => $post) {
-            $list[] = [
-                'title' => $post['title'],
-                'text'  => mb_preview($post['lead']),
-                'url'   => 'blog/' . $slug,
-                'date'  => $post['date'],
-                'time'  => $post['date'] ? (strtotime($post['date']) ?: 0) : 0,
-                'img'   => $post['thumb'],
-                'photo' => false,
-            ];
-        }
-    }
-    usort($list, fn($a, $b) => $b['time'] <=> $a['time']);
     return $list;
 }
 

@@ -141,7 +141,7 @@ summary::-webkit-details-marker{display:none}
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Poppins:wght@400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet"/>
 <link href="assets/premium.css?v=30" rel="stylesheet"/>
 <link href="assets/motion.css?v=30" rel="stylesheet"/>
-<link href="assets/luxe.css?v=31" rel="stylesheet"/>
+<link href="assets/luxe.css?v=43" rel="stylesheet"/>
 <script>
 /* Motion setup: runs before paint. The intro curtain plays once per visit. */
 (function (h) {

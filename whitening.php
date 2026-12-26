@@ -37,7 +37,7 @@ include __DIR__ . '/includes/header.php';
 </div>
 </div>
 </section>
-<section class="position-relative" style="background: #FAF9F5; color: #102D39">
+<section class="mb-why position-relative" style="background: #FAF9F5; color: #102D39">
 <div class="container-fluid" style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 64px)">
 <div class="d-flex flex-wrap" style="display: flex; flex-wrap: wrap; gap: 40px 96px">
 <div style="flex: 1 1 340px; min-width: 0"><h2 style="margin: 0; max-width: 9em; font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(38px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.012em; text-wrap: balance">Why teeth lose their brightness</h2></div>
@@ -53,7 +53,7 @@ include __DIR__ . '/includes/header.php';
 </div>
 </div>
 </section>
-<section class="position-relative" style="background: #F2F6F4; color: #102D39">
+<section class="mb-benefits position-relative" style="background: #F2F6F4; color: #102D39">
 <div class="container-fluid" style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(72px, 9vw, 136px) clamp(20px, 5vw, 64px)">
 <div class="d-flex flex-wrap" style="display: flex; flex-wrap: wrap; gap: 48px 88px">
 <div style="flex: 1.1 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: center"><h2 style="margin: 0 0 36px; max-width: 10em; font-family: Gloock, Georgia, serif; font-weight: 400; font-size: clamp(38px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.012em; text-wrap: balance">Benefits of teeth whitening</h2><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: 0 48px">
